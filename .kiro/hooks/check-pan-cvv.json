@@ -1,0 +1,12 @@
+{
+  "name": "Check for PAN/CVV in generated code",
+  "version": "1.0.0",
+  "description": "Scans Java files for unmasked card number, CVV, or PIN references after agent completes",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "grep -rn \"cardNumber\\|cvv\\|pin\" --include=\"*.java\" . | grep -v \"masked\\|PAN_MASK\""
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Auto-format Java on save",
+  "version": "1.0.0",
+  "description": "Runs mvn spotless:apply after any file write tool to keep Java code formatted",
+  "when": {
+    "type": "postToolUse",
+    "toolTypes": ["write"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "mvn spotless:apply -q"
+  }
+}

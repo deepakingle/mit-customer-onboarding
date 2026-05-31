@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "customer-onboarding-mcp"
+version = "1.0.0"
+description = "MCP server that wraps the Spring Boot Customer Onboarding REST API"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0,<2.0",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "hypothesis",
+    "pytest-httpx",
+]
+
+[project.scripts]
+customer-onboarding-mcp = "server:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
